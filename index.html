@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>應用程式下載 | APK Download</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Inter & Noto Sans TC) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col items-center justify-center p-4 selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- 主容器卡片 -->
+    <main class="w-full max-w-md bg-zinc-900/90 border border-zinc-800 rounded-3xl p-8 shadow-2xl backdrop-blur-md text-center transition-all">
+        
+        <!-- 應用程式圖示 (Android / APK 風格 SVG) -->
+        <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl flex items-center justify-center shadow-lg shadow-emerald-500/20 border border-emerald-400/20">
+            <svg class="w-12 h-12 text-white" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.523 15.3414C16.9673 15.3414 16.5168 14.8909 16.5168 14.3352C16.5168 13.7795 16.9673 13.329 17.523 13.329C18.0787 13.329 18.5292 13.7795 18.5292 14.3352C18.5292 14.8909 18.0787 15.3414 17.523 15.3414ZM6.47704 15.3414C5.92134 15.3414 5.47084 14.8909 5.47084 14.3352C5.47084 13.7795 5.92134 13.329 6.47704 13.329C7.03274 13.329 7.48324 13.7795 7.48324 14.3352C7.48324 14.8909 7.03274 15.3414 6.47704 15.3414ZM17.8825 9.26195L19.8949 5.77637C20.0067 5.58272 19.9404 5.33513 19.7467 5.22333C19.5531 5.11152 19.3055 5.17786 19.1937 5.37151L17.1558 8.90127C15.6375 8.20841 13.8763 7.81836 12 7.81836C10.1237 7.81836 8.36252 8.20841 6.84423 8.90127L4.80631 5.37151C4.6945 5.17786 4.44692 5.11152 4.25326 5.22333C4.05961 5.33513 3.99327 5.58272 4.10508 5.77637L6.11748 9.26195C2.68416 11.1278 0.341797 14.6295 0 18.7273H24C23.6582 14.6295 21.3158 11.1278 17.8825 9.26195Z"/>
+            </svg>
+        </div>
+
+        <!-- 應用程式名稱與版本資訊 (可在下方 JS 設定區統一修改) -->
+        <h1 id="app-name" class="text-2xl font-bold tracking-tight text-white mb-2">
+            專屬應用程式
+        </h1>
+        <p id="app-desc" class="text-sm text-zinc-400 mb-6 leading-relaxed">
+            官方 Android 安裝包 (.apk)，點擊下方按鈕即可立即下載並安裝至您的裝置。
+        </p>
+
+        <!-- 檔案資訊標籤列 -->
+        <div class="grid grid-cols-3 gap-2 bg-zinc-950/60 border border-zinc-800/80 rounded-2xl p-3 mb-8 text-xs">
+            <div class="flex flex-col items-center justify-center border-r border-zinc-800/80">
+                <span class="text-zinc-500 mb-1">版本</span>
+                <span id="app-version" class="font-semibold text-zinc-200">v1.0.0</span>
+            </div>
+            <div class="flex flex-col items-center justify-center border-r border-zinc-800/80">
+                <span class="text-zinc-500 mb-1">檔案格式</span>
+                <span class="font-semibold text-emerald-400">APK</span>
+            </div>
+            <div class="flex flex-col items-center justify-center">
+                <span class="text-zinc-500 mb-1">大小</span>
+                <span id="app-size" class="font-semibold text-zinc-200">未知大小</span>
+            </div>
+        </div>
+
+        <!-- 下載按鈕 -->
+        <!-- 提示：已為你設定為你的 GitHub Releases 真實永久下載連結 -->
+        <a id="download-btn" 
+           href="https://github.com/occmelvin-bit/andvm.apk/releases/download/v1.0/AndVM.apk" 
+           download="AndVM.apk"
+           onclick="handleDownloadClick(event)"
+           class="group relative w-full flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-zinc-950 font-bold text-base py-4 px-6 rounded-2xl transition-all duration-200 shadow-lg shadow-emerald-500/25 cursor-pointer">
+            <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+            <span>立即下載 APK</span>
+        </a>
+
+        <!-- 狀態提示框 (預設隱藏，點擊下載後顯示) -->
+        <div id="status-toast" class="hidden mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span id="status-text">已開始下載安裝包，請在瀏覽器下載管理中查看。</span>
+        </div>
+
+        <!-- 簡短安裝提示 -->
+        <div class="mt-6 pt-5 border-t border-zinc-800/80 text-left">
+            <p class="text-xs text-zinc-500 leading-relaxed">
+                <strong class="text-zinc-400 font-medium">安裝說明：</strong>下載完成後點擊檔案即可安裝。若系統提示「禁止安裝未知來源應用程式」，請在設定中允許瀏覽器安裝權限。
+            </p>
+        </div>
+
+    </main>
+
+    <!-- 頁尾版權 -->
+    <footer class="mt-8 text-xs text-zinc-600">
+        &copy; <span id="year"></span> All Rights Reserved.
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 👇 已綁定你的 GitHub Releases 真實下載連結 👇 -->
+    <!-- ========================================== -->
+    <script>
+        const APK_CONFIG = {
+            // 你的 GitHub Releases 真實永久直連網址
+            fileUrl: "https://github.com/occmelvin-bit/andvm.apk/releases/download/v1.0/AndVM.apk",
+            
+            // 使用者下載時儲存的預設檔名
+            downloadFileName: "AndVM.apk",
+            
+            // 網頁顯示的 App 名稱、版本與檔案大小
+            appName: "AndVM",
+            description: "官方 Android 安裝包 (.apk)，點擊下方按鈕即可立即下載並安裝至您的裝置。",
+            version: "v1.0",
+            fileSize: "146 MB"
+        };
+
+        // 初始化頁面資料
+        document.addEventListener("DOMContentLoaded", () => {
+            document.title = `${APK_CONFIG.appName} - APK 下載`;
+            document.getElementById("app-name").textContent = APK_CONFIG.appName;
+            document.getElementById("app-desc").textContent = APK_CONFIG.description;
+            document.getElementById("app-version").textContent = APK_CONFIG.version;
+            document.getElementById("app-size").textContent = APK_CONFIG.fileSize;
+            document.getElementById("year").textContent = new Date().getFullYear();
+
+            const downloadBtn = document.getElementById("download-btn");
+            downloadBtn.href = APK_CONFIG.fileUrl;
+            downloadBtn.setAttribute("download", APK_CONFIG.downloadFileName);
+        });
+
+        // 點擊下載後的視覺回饋
+        function handleDownloadClick(event) {
+            const toast = document.getElementById("status-toast");
+            const statusText = document.getElementById("status-text");
+            
+            toast.classList.remove("hidden");
+            statusText.textContent = `正在從雲端高速下載 ${APK_CONFIG.downloadFileName} (146 MB)...`;
+        }
+    </script>
+</body>
+</html>
